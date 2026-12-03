@@ -1,0 +1,722 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap");
+
+.consultation-chat-page {
+  background-color: #faf6f0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 4% 28px 4%;
+  font-family: "Inter", sans-serif;
+  color: #2c2523;
+  box-sizing: border-box;
+}
+
+/* --- HEADER BAR (EXACT MATCH TO SITE HEADER) --- */
+.chat-site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-logo-only {
+  height: 38px;
+  width: auto;
+}
+
+.nav-menu-pill {
+  display: flex;
+  gap: 1.8rem;
+  background: rgba(255, 253, 249, 0.7);
+  backdrop-filter: blur(8px);
+  padding: 0.6rem 1.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.nav-link-btn {
+  background: transparent;
+  border: none;
+  color: #4a403d;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.nav-link-btn:hover {
+  color: #b8860b;
+}
+
+.nav-link-btn.active {
+  color: #b8860b;
+  background: #eee8dc;
+  font-weight: 600;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+/* --- MAIN WORKSPACE GRID --- */
+.chat-workspace-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  flex: 1;
+  min-height: calc(100vh - 120px);
+}
+
+/* --- LEFT COLUMN: ASTROLOGER OVERVIEW CARD --- */
+.chat-astrologer-sidebar-card {
+  background: #fdfbf7;
+  border: 1px solid #ebdccb;
+  border-radius: 24px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  height: fit-content;
+}
+
+/* Ornamental vintage card corners */
+.astro-card-ornament {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #c9a46a;
+  pointer-events: none;
+}
+.astro-card-ornament.top-left {
+  top: 10px;
+  left: 10px;
+  border-right: none;
+  border-bottom: none;
+}
+.astro-card-ornament.top-right {
+  top: 10px;
+  right: 10px;
+  border-left: none;
+  border-bottom: none;
+}
+.astro-card-ornament.bottom-left {
+  bottom: 10px;
+  left: 10px;
+  border-right: none;
+  border-top: none;
+}
+.astro-card-ornament.bottom-right {
+  bottom: 10px;
+  right: 10px;
+  border-left: none;
+  border-top: none;
+}
+
+.astro-avatar-wrapper {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 14px auto;
+}
+
+.astro-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #f2e6d6;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.online-indicator-dot {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 14px;
+  height: 14px;
+  background: #4ade80;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+}
+
+.astro-meta-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.astro-meta-header h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.3rem;
+  color: #1e1b18;
+  margin: 0 0 4px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.verified-gold-tick {
+  color: #b8860b;
+  font-size: 0.95rem;
+}
+
+.astro-specialty-title {
+  font-size: 0.82rem;
+  color: #776e65;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.astro-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.pulsing-green-dot {
+  width: 7px;
+  height: 7px;
+  background: #2e7d32;
+  border-radius: 50%;
+}
+
+.astro-stats-quick-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: #f7f3ec;
+  border: 1px solid rgba(220, 200, 180, 0.5);
+  border-radius: 14px;
+  padding: 12px 6px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.quick-stat-box strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #1e1b18;
+}
+
+.quick-stat-box small {
+  display: block;
+  font-size: 0.68rem;
+  color: #776e65;
+  margin-top: 2px;
+}
+
+.astro-section-block {
+  margin-bottom: 18px;
+}
+
+.astro-section-block h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e1b18;
+  margin: 0 0 8px 0;
+}
+
+.specialties-chips-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.spec-chip {
+  background: #ffffff;
+  border: 1px solid #dec8b3;
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #4a403d;
+}
+
+.astro-bio-text {
+  font-size: 0.82rem;
+  color: #635653;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.btn-view-full-profile-link {
+  margin-top: 10px;
+  background: transparent;
+  border: 1px solid #dec8b3;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1e1b18;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-view-full-profile-link:hover {
+  background: #f7f3ec;
+  border-color: #b8860b;
+  color: #b8860b;
+}
+
+/* --- RIGHT COLUMN: ACTIVE CHAT CONTAINER --- */
+.chat-window-container {
+  display: flex;
+  flex-direction: column;
+  background: #fdfbf7;
+  border: 1px solid #ebdccb;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+/* Top Dark Amber Banner */
+.session-banner-strip {
+  background: linear-gradient(135deg, #2b201a 0%, #1e1613 100%);
+  color: #ffffff;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #a37c3f;
+}
+
+.session-banner-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.banner-icon-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.banner-item-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.banner-item-info .item-label {
+  font-size: 0.72rem;
+  color: #c9bcaf;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.banner-item-info .item-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  font-family: inherit;
+}
+
+.timer-meter.warning-pulse .timer-display {
+  color: #ff6b6b;
+  animation: timerBlink 1s infinite alternate;
+}
+
+@keyframes timerBlink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.4;
+  }
+}
+
+.btn-end-consultation-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-end-consultation-strip:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+/* Warning Notification Bar */
+.chat-warning-banner-bar {
+  background: #fff3cd;
+  color: #856404;
+  border-bottom: 1px solid #ffeeba;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.btn-quick-recharge-warning {
+  background: #b8860b;
+  color: #ffffff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-quick-recharge-warning:hover {
+  background: #8c6508;
+}
+
+/* Chat Messages Scroll Area */
+.chat-messages-scroll-area {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #faf6f0
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23b8860b' fill-opacity='0.02' fill-rule='evenodd'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.chat-date-pill {
+  align-self: center;
+  background: #eee6db;
+  color: #776e65;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.chat-bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 75%;
+}
+
+.chat-bubble-row.astrologer {
+  align-self: flex-start;
+}
+
+.chat-bubble-row.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.chat-sender-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.chat-bubble {
+  padding: 12px 16px;
+  border-radius: 18px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  position: relative;
+}
+
+.chat-bubble.astrologer {
+  background: #ffffff;
+  border: 1px solid #ebdccb;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-bubble.user {
+  background: #f8ebd9;
+  border: 1px solid #eedec7;
+  border-bottom-right-radius: 4px;
+}
+
+.bubble-text {
+  margin: 0 0 6px 0;
+  font-size: 0.92rem;
+  color: #2c2523;
+  line-height: 1.5;
+}
+
+.bubble-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.bubble-time {
+  font-size: 0.68rem;
+  color: #8c7b77;
+}
+
+.read-ticks {
+  font-size: 0.72rem;
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+/* Typing Indicator */
+.typing-bubble {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 14px 18px;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  background: #b8860b;
+  border-radius: 50%;
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Bottom Chat Input Bar */
+.chat-bottom-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  background: #fdfbf7;
+  border-top: 1px solid #ebdccb;
+}
+
+.chat-attach-btn,
+.chat-emoji-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.3rem;
+  color: #776e65;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-attach-btn:hover,
+.chat-emoji-btn:hover {
+  background: #eee5d8;
+  color: #1e1b18;
+}
+
+.chat-text-input {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #dec8b3;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1e1b18 !important;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.chat-text-input:focus {
+  border-color: #b8860b;
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.12);
+}
+
+.btn-chat-send {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e1b18 0%, #3a322d 100%);
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-chat-send:hover:not(:disabled) {
+  background: linear-gradient(135deg, #b8860b 0%, #8c6508 100%);
+  transform: translateY(-1px);
+}
+
+.btn-chat-send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* --- MODALS (CONFIRM END & SUMMARY) --- */
+.chat-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(20, 16, 14, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1300;
+}
+
+.chat-modal-card {
+  background: #fdfbf7;
+  border: 1px solid #ebdccb;
+  border-radius: 20px;
+  padding: 28px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.chat-modal-card h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.4rem;
+  margin: 0 0 8px 0;
+}
+
+.chat-modal-card p {
+  font-size: 0.88rem;
+  color: #776e65;
+  margin: 0 0 20px 0;
+}
+
+.modal-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-modal-cancel {
+  background: #ffffff;
+  border: 1px solid #dec8b3;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #4a403d;
+  cursor: pointer;
+}
+
+.btn-modal-confirm-end {
+  background: #dc2626;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.summary-card .summary-icon-circle {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.session-stats-recap {
+  background: #f7f3ec;
+  border: 1px solid #ebdccb;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.recap-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #635653;
+}
+
+.recap-row.total {
+  border-top: 1px dashed #d1c7bd;
+  padding-top: 8px;
+  margin-top: 2px;
+  color: #1e1b18;
+  font-weight: 700;
+}
+
+.btn-modal-finish {
+  width: 100%;
+  background: #1e1b18;
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+  .chat-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+  .chat-astrologer-sidebar-card {
+    display: none;
+  }
+}
